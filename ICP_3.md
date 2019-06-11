@@ -17,3 +17,7 @@ Reduce.java
 
 MatrixMultiplication1.java
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_Code.PNG)
+
+3. Exporting the jar file from eclipse to desktop, creating an input text file with M, N matrices and copying the text file into HDFS and creating an output folder. Then importing the jar file into HDFS and execting map and reduce jobs. After successful execution of map and reduce jobs, it creates an output part file.
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_HDFSOutput.PNG)
+
