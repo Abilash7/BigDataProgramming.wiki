@@ -1,0 +1,4 @@
+In today's class, we have learned how to matrix multiplication algorithm using MapReduce. We're writing a MapReduce java program for implementing matrix multiplication for 2 by 2 matrix. We're using a text file as the input of M, N matrices and using hashmaps for creating the key-value pairs.
+I'm creating separate java files for Map and Reduce, implementing the logic in the reduce part. Using one text file as input and exporting the jar file, copying the text file into HDFS and importing jar into HDFS. On successful execution of code, map and reduce jobs are executed and the output file is created.
+
+I have uploaded the HUE input and output files in the ICP3 folder
