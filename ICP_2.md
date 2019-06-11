@@ -16,6 +16,8 @@ Steps to follow:
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_Export.PNG)
 
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_JarExport.PNG)
+
 4. After successful execution of map and reduce jobs, output files are created in the relevant directories in HDFS.
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_HDFSOutput.PNG)
