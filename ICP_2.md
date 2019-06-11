@@ -24,10 +24,10 @@ Steps to follow:
 
 WordCount Hue Output:
 
-![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_WordCount.PNG)
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_HUEWordCountOutput.PNG)
 
 NumberCount HUE Output:
-![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_NumberCount.PNG)
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_HUENumberCountOutput.PNG)
 
 CharFreq HUE Output:
 
