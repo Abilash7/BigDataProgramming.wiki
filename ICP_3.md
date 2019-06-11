@@ -4,5 +4,7 @@ In today's class, we have learned how to implement matrix multiplication algorit
 
 Steps to follow:
 1. Creating a new project with the name ICP3.
+
 https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_ProjectStructure.PNG
+
 2. Under the ICP3 project, we're creating three classes or java programs by the names Map.java, Reduce.java and MatrixMultiplication1.java
