@@ -22,3 +22,15 @@ Steps to follow:
 
 5. Viewing the input and output files in the HUE file browser
 
+WordCount Hue Output:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_WordCount.PNG)
+
+NumberCount HUE Output:
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_NumberCount.PNG)
+
+CharFreq HUE Output:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP2/ICP2_HUEOutput.PNG)
+
+
