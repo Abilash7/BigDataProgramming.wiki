@@ -8,3 +8,11 @@ Steps to follow:
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_ProjectStructure.PNG)
 
 2. Under the ICP3 project, we're creating three classes or java programs by the names Map.java, Reduce.java and MatrixMultiplication1.java
+Map.java
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_Map.PNG)
+
+Reduce.java
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_Reduce.PNG)
+
+MatrixMultiplication1.java
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP3/ICP3_Code.PNG)
