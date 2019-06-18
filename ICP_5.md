@@ -24,11 +24,32 @@ In today's class, we're going to perform a few basic operations like import, exp
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_SqoopImport1PNG.PNG)
 
-As there is not much data to transfer, there only one split on the data and we are specifying only one mapper.
+As there is not much data to transfer, there is only one split on the data and we are specifying only one mapper, hence we can see only one map-reduce job.
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_SqoopImport2PNG.PNG)
 
 Once the Sqoop import is complete, we need to make sure if the transfer was successful to the target directory. Below is the output image for the reference.
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_SqoopImportOurput.PNG)
+
+4. Now we are performing import-all-tables command and importing all the tables from the retail_db database into HDFS. As there are many tables under retail_db database and we have mentioned --m as 1, it takes one map-reduce job for each table to be transferred into HDFS. 
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_SqoopImport-all-tables.PNG)
+
+5. Now we are going to perform hive-import from MySQL database. We are importing categories table from retail_db database in MySQL server.
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImport.PNG)
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImport1.PNG)
+
+We could see in the below image that we have successfully imported categories table from MySQL into Hive warehouse.
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImportOutput.PNG)
+
+6. Now we are performing a select query within the Sqoop Hive import and retrieving the category_id from categories table under retail_db.
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImportQuery.PNG)
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImportQuery.1PNG.PNG) 
+
 
 
