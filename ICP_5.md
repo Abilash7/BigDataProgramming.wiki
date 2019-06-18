@@ -1,4 +1,5 @@
 **# Title: Sqoop Introduction**
+
 Sqoop is a tool designed to transfer data between Hadoop and relational database servers. It is used to import data from relational databases such as MySQL, Oracle to Hadoop HDFS, and export from the Hadoop file system to relational databases.
 
 **## Why Sqoop?**
