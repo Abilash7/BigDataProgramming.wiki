@@ -3,6 +3,7 @@
 Sqoop is a tool designed to transfer data between Hadoop and relational database servers. It is used to import data from relational databases such as MySQL, Oracle to Hadoop HDFS, and export from the Hadoop file system to relational databases.
 
 **## Why Sqoop?**
+
 Many organizations deploy Hadoop to analyze a vast stream of information. When Big Data storages and analyzers of the Hadoop ecosystem came into the picture. We need some tool to import and export from big data storages to the external world. Here, Sqoop occupies a place in the Hadoop ecosystem to provide feasible interaction between the relational database server and Hadoop’s HDFS
 
 **## Sqoop Features:**
@@ -51,6 +52,28 @@ We could see in the below image that we have successfully imported categories ta
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImportQuery.PNG)
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveImportQuery.1PNG.PNG) 
+
+7. Computing statistics of a table in Hive:
+Statistics such as the number of rows of a table or partition and the histograms of a particular interesting column are important in many ways. One of the key use cases of statistics is query optimization. Statistics serve as the input to the cost functions of the optimizer so that it can compare different plans and choose among them. Statistics may sometimes meet the purpose of the users' queries. Users can quickly get the answers for some of their queries by only querying stored statistics rather than firing long-running execution plans. Some examples are getting the quantile of the users' age distribution, the top 10 apps that are used by people, and the number of distinct sessions.
+
+Here we are performing statistics on the stocks table in Hive and retrieving a number of files, a number of rows, file size in bytes, and raw file size.
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveStatistics.PNG)
+
+8. Performing word count in Hive on stocks table. We are splitting the date column by '-', as there are no other columns with separators.
+Here we are using a lateral view to enable the use of a table-valued function (explode) which takes the list that comes out of split function and outputs a new row for every value. Also, we are using a split function to and separating the date column data using '-' as a separator.
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveWordCount.PNG)
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveWordCount1.PNG)
+
+9. Identifying patterns in Hive:
+
+The Hadoop Hive regular expression functions identify precise patterns of characters in the given string and are useful for extracting a string from the data and validation of the existing data, for example, validate the date, range checks, checks for characters, and extract specific characters from the data.
+Here we are retrieving the data with patterns having a %-% in the data. In stocks data, the date column has data with '-'. So when we are retrieving data where the date column has a - pattern.
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/ICP5/ICP5_HiveIdentifyingPatterns.PNG)
+
 
 
 
