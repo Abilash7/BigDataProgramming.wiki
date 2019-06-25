@@ -23,7 +23,132 @@ Logic: Abilash Pandit
 Implementation: Kranthi Kiran Reddy and Ugandhar Sonu Singhani
 
 ## Task2: Counting and Summing
-In this task, we are giving two text files as input. We are creating the separate java files for Map, Reduce and Decrease. We are exporting a jar file into the local and putting the two input files into HDFS. Then we are feeding the jar to Hadoop. For this task, we have implemented the algorithm similar to the word count frequency, we are taking the input from the multiple files and writing the output into the multiple files. MapReduce job gives two output files which contain a list of the words and their frequency or count.
+In this task, we are giving two text files as input. We are creating the separate java files for Map, Counting and Decrease. We are exporting a jar file into the local and putting the two input files into HDFS. Then we are feeding the jar to Hadoop. For this task, we have implemented the algorithm similar to the word count frequency, we are taking the input from the multiple files and writing the output into the multiple files. MapReduce job gives two output files which contain a list of the words and their frequency or count.
+
+Logic: Task2:
+
+Getting items from different documents. Finding the count of each word and writing the output to the base of the different document on an item.
+
+Logic:
+
+First we set path for three arguments for the first two for input and third one for output.
+
+First we preform map from the given text file and emit word and one as output.
+
+Next we create a multipleoutputpath object and then instantiate the object with context to write multiple output.
+
+The we write on to documents each for different word.
+
+Code:
+
+Decrease.java:
+
+import java.io.IOException;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.output.MultipleOutputs;
+
+
+
+public class Decrease extends Reducer<Text, IntWritable, Text, IntWritable> {
+
+private MultipleOutputs<Text, IntWritable> multipledocs;
+
+public void setup(Context context)
+  throws IOException, InterruptedException {
+   multipledocs = new MultipleOutputs<Text, IntWritable>(context);
+}
+
+public void Decrease(Text key, Iterable<IntWritable> values, Context context)
+      throws IOException, InterruptedException {
+	 int sum=0;
+	 for (IntWritable value : values) {
+	       sum +=value.get();
+	    }
+		multipledocs.write(key, new IntWritable(sum), key.toString());
+}
+
+public void cleanup(Context context)
+  throws IOException, InterruptedException {
+multipledocs.close();
+
+}
+}
+
+Mapping.java:
+
+import java.io.IOException;
+import java.util.StringTokenizer;
+import org.apache.hadoop.io.LongWritable;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Mapper;
+
+	public class Mapping
+	  extends Mapper<LongWritable, Text, Text, IntWritable> 
+	{
+	  private final IntWritable one = new IntWritable(1);
+	  private Text word = new Text();
+	  
+	  public void map(LongWritable key, Text value, Context context)  throws IOException, InterruptedException {
+		  String line = value.toString();
+		  StringTokenizer loop = new StringTokenizer(line);
+		  while (loop.hasMoreTokens()) {
+		    word.set(loop.nextToken().toLowerCase());
+			 context.write(word, one);
+			
+		  }
+		}
+	}
+
+Counting.java
+
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+ 
+public class counting {
+	
+
+	public static void main(String[] args) throws Exception {
+		
+		  Configuration conf = new Configuration();
+		  String Path=args[0].toString()+","+args[1].toString();
+		  Job job = new Job(conf, "Countsum");
+		  job.setJarByClass(counting.class);
+		  job.setMapperClass(Mapping.class);
+		  job.setMapOutputKeyClass(Text.class);
+		  job.setMapOutputValueClass(IntWritable.class);
+		  job.setReducerClass(Decrease.class);
+		  job.setOutputKeyClass(Text.class);
+		  job.setOutputValueClass(IntWritable.class);
+		  //takes multiple arguments as string.
+		  FileInputFormat.addInputPaths(job, Path);
+		  //output is third argument passed
+		  FileOutputFormat.setOutputPath(job, new Path(args[2]));
+		  
+		  job.waitForCompletion(true);
+		}
+}
+
+Images:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task2/task2%20hadoop%20jar.png)
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task2/Task%202%20out1.png)
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task2/Task2%20out2.png)
+
+Contribution for task2:
+Abilash Pandit: Implementation
+Kranthi Kiran Reddy: Logic
+Ugandhar Sonu Singhani: Guiding with code
 
 Task3: HIVE Usecase.
 
@@ -33,7 +158,61 @@ Creating table heropowers:
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/Create%20table.PNG)
 
-**Query1:**
+Loading the data into the table:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/Loading%20of%20data.PNG)
+
+Query1: Select
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/First%20query.PNG?raw=true)
+
+Output:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/first%20query%20result.PNG)
+
+Query2: 
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%202.PNG)
+
+Query3:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%203.PNG)
+
+Query4:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%204.PNG)
+
+Output:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%204%20output.PNG)
+
+Query5:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%205.PNG)
+
+Query6:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%206.PNG)
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/Query%206result.PNG)
+
+Query7:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%207.PNG)
+
+Query8:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%208.PNG)
+
+
+Query9:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%209.PNG)
+
+Query10:
+
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/query%2010.PNG)
+
 
 Task3: Solr
 
@@ -106,7 +285,7 @@ A proximity search looks for terms that are within a specific distance from one 
 
 Query9: WildCardMultipleCharacter 
 
-The wildcard search: tes* would match test, testing, and tester. You can also use wildcard characters in the middle of a term. For example: te*t would match test and text. *est would match pest and test.
+The wildcard search: tes* would match test, testing, and tester. You can also use wildcard characters in the middle of a term. For example, te*t would match test and text. *est would match pest and test.
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/Solr/Lab1_SolrWildCardMultipleCharacterQuery.PNG)
 
@@ -116,9 +295,11 @@ A range search specifies a range of values for a field (a range with an upper bo
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab1/Task3/Solr/Lab1_SolrNumberRangeQuery.PNG)
 
+Contribution for Solr:
 
-
-
+Abilash Pandit: Editing the document or CSV file in the Solr supporting format and 4 nested queries
+Kranthi Kiran Reddy: 3 Queries
+Ugandhar Sonu Singhani: 3 Queries
 
 
 
