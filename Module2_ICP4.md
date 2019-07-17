@@ -28,7 +28,7 @@ Output:
 
 Task2: Spark wordcount program of Spark Streaming received from a data server listening on a TCP socket.
 
-* Here we are creating an RDD for socket text stream using the hostname and port number from which we are giving the input stream to the code.
+* Here we are creating an RDD for socket text stream using the hostname and port number from which we are giving the input stream to the code task2.py.
 
 ![](https://github.com/Abilash7/BigDataProgramming/blob/master/Module2/ICP4/ICP4_Task2_Code.PNG)
 
