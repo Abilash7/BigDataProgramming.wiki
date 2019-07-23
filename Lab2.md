@@ -275,7 +275,7 @@ A PageRank results from a mathematical algorithm based on the webgraph, created 
 
 Output:
 
-![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab2/LabPageRank.png)
+![](https://github.com/Abilash7/BigDataProgramming/blob/master/Lab2/WhatsApp%20Image%202019-07-22%20at%2010.19.16%20PM.jpeg?raw=true)
 
 B) As we could see in the output the word "fat" has highest probability of 17.059, which means author used that word with more frequency.
 
